@@ -22,7 +22,17 @@
   "name": "Robertson Consulting",
   "url": "https://robertsonconsulting.ai/",
   "email": "info@robertsonconsulting.ai",
-  "description": "Fractional technology and AI leadership for mid-sized firms."
+  "description": "Fractional technology and AI leadership for mid-sized firms, including AI consulting and Applied Epic automation for insurance agencies.",
+  "knowsAbout": ["Applied Epic", "AI for insurance agencies", "AI virtual assistants", "AI governance"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Applied Epic Consulting", "url": "https://robertsonconsulting.ai/applied-epic-consultant.html"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI Consulting for Insurance Agencies", "url": "https://robertsonconsulting.ai/ai-for-insurance-agencies.html"}},
+      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI-VA: AI Virtual Assistant for Insurance Agencies", "url": "https://robertsonconsulting.ai/ai-virtual-assistant.html"}}
+    ]
+  }
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,6 +139,7 @@
           <h3>Agency system automation</h3>
           <p>Connected AI to the agency's Applied Epic system to fill expiration reports from live data, report retention against a 95% goal, and file carrier emails to the right client record, work that used to take an assistant much of the day.</p>
           <p class="result-outcome">Leadership asked for a Commercial Lines version after the first report.</p>
+          <a href="applied-epic-consultant.html" class="btn-link">Applied Epic consulting</a>
         </article>
         <article class="result">
           <p class="result-client">Media company, senior living</p>
@@ -246,6 +257,11 @@
           <ul class="chips">
             <li>Applied Epic</li><li>Commission reporting</li><li>Producer comp</li><li>Servicing automation</li><li>M&amp;A data</li>
           </ul>
+          <div class="service-links">
+            <a href="ai-for-insurance-agencies.html">AI for agencies &rarr;</a>
+            <a href="applied-epic-consultant.html">Applied Epic &rarr;</a>
+            <a href="ai-virtual-assistant.html">AI-VA assistant &rarr;</a>
+          </div>
         </article>
         <article class="industry-tile">
           <div class="industry-icon" aria-hidden="true">
@@ -338,6 +354,13 @@
 
 <footer class="site-footer">
   <div class="wrap">
+    <nav class="footer-links" aria-label="Services">
+      <a href="applied-epic-consultant.html">Applied Epic Consulting</a>
+      <a href="ai-for-insurance-agencies.html">AI for Insurance Agencies</a>
+      <a href="ai-virtual-assistant.html">AI Virtual Assistant (AI-VA)</a>
+      <a href="news.html">News</a>
+    </nav>
+    <p class="footer-note">Applied Epic is a trademark of Applied Systems, Inc. Robertson Consulting is an independent consultancy and is not affiliated with or endorsed by Applied Systems.</p>
     <p>&copy; 2027 Robertson Consulting. All rights reserved.</p>
   </div>
 </footer>
@@ -372,9 +395,10 @@
     </div>
 
     <div class="modal-body modal-success" id="leadSuccessState" hidden>
-      <p class="modal-eyebrow">Thank You</p>
-      <h3>Message Received</h3>
-      <p class="modal-sub">We&rsquo;ll be in touch shortly to schedule your call.</p>
+      <p class="modal-eyebrow">Almost Done</p>
+      <h3>Press Send in Your Email</h3>
+      <p class="modal-sub">Your email app should now be open with your details filled in. Press send and we&rsquo;ll be in touch shortly to schedule your call.</p>
+      <p class="modal-alt">Didn&rsquo;t open? <a id="leadMailtoRetry" href="mailto:info@robertsonconsulting.ai">Try again</a> or email <a href="mailto:info@robertsonconsulting.ai?subject=Free%20AI%20Opportunity%20Call">info@robertsonconsulting.ai</a></p>
     </div>
   </div>
 </div>
