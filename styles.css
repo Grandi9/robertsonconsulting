@@ -368,75 +368,8 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: 8px;
 }
 
-/* Industries */
-.industry-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.industry {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 34px 32px 30px;
-  position: relative;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.industry:hover {
-  box-shadow: 0 18px 40px rgba(19, 31, 56, 0.1);
-  transform: translateY(-2px);
-}
-
-.industry-icon {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  background: var(--navy);
-  color: var(--accent);
-  margin-bottom: 20px;
-}
-
-.industry-icon svg { width: 26px; height: 26px; }
-
-.industry h3 {
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-}
-
-.industry > p {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  margin-bottom: 18px;
-}
-
-.industry ul {
-  list-style: none;
-  margin: 0;
-  padding: 18px 0 0;
-  border-top: 1px solid var(--line);
-}
-
-.industry li {
-  position: relative;
-  padding-left: 22px;
-  margin-bottom: 9px;
-  font-size: 0.92rem;
-  color: var(--ink);
-}
-
-.industry li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 10px;
-  height: 2px;
-  background: var(--accent);
-}
-
-/* Tech stack */
+/* Shared split layout (heading left, content right) */
+.split-layout,
 .stack-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
@@ -444,12 +377,120 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
 }
 
+.split-intro,
 .stack-intro {
   color: var(--ink-soft);
   font-size: 1.02rem;
   max-width: 440px;
   margin: -16px 0 0;
 }
+
+/* Industries */
+.industry-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.industry-tile {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(19, 31, 56, 0.06);
+  padding: 28px 26px 26px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.industry-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(19, 31, 56, 0.12);
+}
+
+.industry-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--accent);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.industry-icon svg { width: 24px; height: 24px; }
+
+.industry-tile h3 { font-size: 1.3rem; margin-bottom: 8px; }
+
+.industry-tile p {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chips li {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--navy);
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* Client results */
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(19, 31, 56, 0.06);
+  padding: 30px 28px 26px;
+}
+
+.result-client {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.result h3 { font-size: 1.2rem; margin-bottom: 10px; }
+
+.result > p:not(.result-client):not(.result-outcome) {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+}
+
+.result-outcome {
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 1rem;
+}
+
+/* Tech stack */
 
 .logo-marquee {
   display: grid;
@@ -782,7 +823,8 @@ a { color: inherit; text-decoration: none; }
   .stack-layout { grid-template-columns: 1fr; gap: 36px; }
   .logo-marquee { height: 340px; max-width: 520px; }
   .case-grid,
-  .industry-grid { grid-template-columns: 1fr; }
+  .result-grid { grid-template-columns: 1fr; }
+  .split-layout { grid-template-columns: 1fr; gap: 36px; }
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .seat-card { max-width: 520px; }
 }
@@ -827,7 +869,8 @@ a { color: inherit; text-decoration: none; }
   .stats-grid { grid-template-columns: 1fr; }
   .stats-grid { gap: 24px; }
   .stat-num { font-size: 1.7rem; }
-  .industry { padding: 28px 22px 24px; }
+  .industry-tiles { grid-template-columns: 1fr; }
+  .industry-tile, .result { padding: 24px 22px 22px; }
   .logo-marquee { height: 280px; --logo-gap: 12px; }
   .logo-tile { border-radius: 14px; }
   .seat-card { padding: 26px 22px 22px; }
