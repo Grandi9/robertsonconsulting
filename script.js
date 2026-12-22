@@ -15,6 +15,37 @@ nav.querySelectorAll('a, button').forEach(link => {
   });
 });
 
+const siteHeader = document.querySelector('.site-header');
+const onScroll = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (motionOk && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        el.classList.add('is-in');
+        revealObserver.unobserve(el);
+        // Drop the reveal styles once done so each element's own hover
+        // transitions apply again.
+        setTimeout(() => {
+          el.classList.remove('reveal', 'is-in');
+          el.style.transitionDelay = '';
+        }, 800);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.why-item, .stat, .tile, .industry-tile, .result, .step, .case, .faq details')
+    .forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(i % 4) * 60}ms`;
+      revealObserver.observe(el);
+    });
+}
+
 const leadOverlay = document.getElementById('leadOverlay');
 const leadClose = document.getElementById('leadClose');
 const leadForm = document.getElementById('leadForm');
