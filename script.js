@@ -38,7 +38,7 @@ if (motionOk && 'IntersectionObserver' in window) {
       }
     });
   }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.why-item, .stat, .tile, .industry, .step, .case, .stack-item, .faq details')
+  document.querySelectorAll('.why-item, .stat, .tile, .industry, .step, .case, .faq details')
     .forEach((el, i) => {
       el.classList.add('reveal');
       el.style.transitionDelay = `${(i % 4) * 60}ms`;
