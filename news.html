@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News &amp; Events | Robertson Consulting</title>
+<meta name="description" content="News, announcements, and upcoming events from Robertson Consulting.">
+<link rel="canonical" href="https://robertsonconsulting.ai/news.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Robertson Consulting">
+<meta property="og:url" content="https://robertsonconsulting.ai/news.html">
+<meta property="og:title" content="Robertson Consulting | Fractional Technology & AI Leadership">
+<meta property="og:description" content="Senior technology and AI leadership for mid-sized firms, on a fractional basis. Strategy, stack selection, AI agents, governance, and organizational readiness.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Robertson Consulting | Fractional Technology & AI Leadership">
+<meta name="twitter:description" content="Senior technology and AI leadership for mid-sized firms, on a fractional basis.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-bar">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand">Robertson Consulting</a>
+      <nav class="nav" id="nav">
+        <a href="index.html#where-we-work">Where We Work</a>
+        <a href="index.html#results">Results</a>
+        <a href="index.html#industries">Industries</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="news.html" aria-current="page">News</a>
+        <button type="button" class="nav-cta js-open-lead">Book a Call</button>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="header-subbar"></div>
+</header>
+
+<main id="top">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="section-eyebrow">Company</p>
+      <h1>News &amp; Events</h1>
+      <p class="page-hero-sub">Announcements, talks, and workshops from Robertson Consulting.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap news-layout">
+      <div>
+        <h2 class="news-heading">Latest News</h2>
+        <ol class="news-list">
+          <li class="news-item" id="insurance-law-focus">
+            <time datetime="2026-12">December 2026</time>
+            <h3>Robertson Consulting focuses on insurance agencies and law firms</h3>
+            <p>We are concentrating our fractional technology and AI leadership on two industries where data is sensitive and core systems are entrenched: insurance agencies and brokers, and law firms. For insurance, that means agency management system data and integrations, commission and producer compensation reporting, and automation of servicing work. For law firms, it means AI governance for privileged data, document and knowledge management use cases, and attorney training.</p>
+            <a href="index.html#industries" class="btn-link">See how we help</a>
+          </li>
+          <li class="news-item" id="new-website">
+            <time datetime="2026-12">December 2026</time>
+            <h3>New website and client results</h3>
+            <p>Our new site adds recent client work, the platforms we work across, and a simpler way to book an intro call.</p>
+            <a href="index.html#results" class="btn-link">View recent work</a>
+          </li>
+        </ol>
+      </div>
+      <aside class="events-card">
+        <h2 class="news-heading">Upcoming Events</h2>
+        <p class="events-empty">No events scheduled right now. Talks and workshops will be listed here.</p>
+        <p class="events-cta">Want us to speak to your team or association?</p>
+        <a href="mailto:info@robertsonconsulting.ai?subject=Speaking%20request" class="btn">Get in touch</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-dark">
+    <div class="wrap contact-wrap">
+      <h2 class="section-title light">Ready to Talk?</h2>
+      <p class="contact-role">Tell us where you are. We will tell you if we can help.</p>
+      <button type="button" class="btn btn-light js-open-lead">Book an Intro Call</button>
+      <div class="contact-links">
+        Or email us directly at <a href="mailto:info@robertsonconsulting.ai?subject=Intro%20call">info@robertsonconsulting.ai</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; <span id="year"></span> Robertson Consulting. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="leadOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="leadTitle">
+    <button type="button" class="modal-close" id="leadClose" aria-label="Close">&times;</button>
+
+    <div class="modal-body" id="leadFormState">
+      <p class="modal-eyebrow">Fractional Technology &amp; AI Leadership</p>
+      <h3 id="leadTitle">Book an Intro Call</h3>
+      <p class="modal-sub">Share a few details and a line on what you&rsquo;re working on. We&rsquo;ll follow up to set a time.</p>
+      <form id="leadForm" class="lead-form" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="leadName">Name</label>
+            <input type="text" id="leadName" name="name" required placeholder="Jane Smith" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label for="leadCompany">Company</label>
+            <input type="text" id="leadCompany" name="company" required placeholder="Company name" autocomplete="organization">
+          </div>
+        </div>
+        <label for="leadEmail">Work email</label>
+        <input type="email" id="leadEmail" name="email" required placeholder="you@company.com" autocomplete="email">
+        <label for="leadMessage">What are you hoping to solve?</label>
+        <textarea id="leadMessage" name="message" rows="2" placeholder="A couple of lines is plenty."></textarea>
+        <p class="form-error" id="leadError" hidden>Please add your name, company, and a valid email.</p>
+        <button type="submit" class="btn btn-block">Send</button>
+      </form>
+      <p class="modal-alt">Prefer email? <a href="mailto:info@robertsonconsulting.ai?subject=Intro%20call">info@robertsonconsulting.ai</a></p>
+    </div>
+
+    <div class="modal-body modal-success" id="leadSuccessState" hidden>
+      <p class="modal-eyebrow">Thank You</p>
+      <h3>Message Received</h3>
+      <p class="modal-sub">We&rsquo;ll be in touch shortly to set a time.</p>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
