@@ -98,7 +98,9 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !leadOverlay.hidden) closeLeadModal();
 });
 
-const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyAkz-8nVBURbbbJ7ldprSmyRkZIhVL0RgpUG_jQWRxqLD-rzgxjn0ywhV52rDgpkzlgA/exec';
+// Stopgap: the old Google Sheet endpoint no longer exists, so submissions open
+// a pre-filled email to info@ until the Microsoft Forms setup replaces this.
+const LEAD_EMAIL = 'info@robertsonconsulting.ai';
 
 const leadError = document.getElementById('leadError');
 
@@ -114,37 +116,25 @@ leadForm.addEventListener('submit', (e) => {
     return;
   }
 
-  const submitBtn = leadForm.querySelector('button[type="submit"]');
-  submitBtn.disabled = true;
-  submitBtn.textContent = 'Sending…';
-
   const name = document.getElementById('leadName').value.trim();
   const company = document.getElementById('leadCompany').value.trim();
+  const email = document.getElementById('leadEmail').value.trim();
   const message = document.getElementById('leadMessage').value.trim();
 
-  // The sheet's Apps Script currently records only email and message, so name
-  // and company are also appended to the message until the script is updated.
-  const payload = {
-    name,
-    company,
-    email: document.getElementById('leadEmail').value.trim(),
-    message: `${message}\n\nFrom: ${name}, ${company}`.trim()
-  };
+  const subject = `Free AI Opportunity Call: ${name}, ${company}`;
+  const body = [
+    `Name: ${name}`,
+    `Company: ${company}`,
+    `Email: ${email}`,
+    '',
+    'What we are hoping to solve:',
+    message || '(not provided)'
+  ].join('\n');
 
-  fetch(LEAD_ENDPOINT, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify(payload)
-  })
-    .catch(() => {
-      // Apps Script web apps don't return readable CORS responses in no-cors
-      // mode, so network-level failures are the only errors we can catch.
-    })
-    .finally(() => {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send';
-      leadFormState.hidden = true;
-      leadSuccessState.hidden = false;
-    });
+  const mailto = `mailto:${LEAD_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  document.getElementById('leadMailtoRetry').href = mailto;
+  window.location.href = mailto;
+
+  leadFormState.hidden = true;
+  leadSuccessState.hidden = false;
 });
