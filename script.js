@@ -25,7 +25,7 @@ function openLeadModal() {
   leadOverlay.hidden = false;
   requestAnimationFrame(() => leadOverlay.classList.add('is-visible'));
   document.body.style.overflow = 'hidden';
-  document.getElementById('leadEmail').focus();
+  document.getElementById('leadName').focus();
 }
 
 function closeLeadModal() {
@@ -34,6 +34,8 @@ function closeLeadModal() {
   setTimeout(() => {
     leadOverlay.hidden = true;
     leadForm.reset();
+    leadError.hidden = true;
+    leadForm.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
     leadFormState.hidden = false;
     leadSuccessState.hidden = true;
   }, 180);
@@ -55,16 +57,35 @@ document.addEventListener('keydown', (e) => {
 
 const LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyAkz-8nVBURbbbJ7ldprSmyRkZIhVL0RgpUG_jQWRxqLD-rzgxjn0ywhV52rDgpkzlgA/exec';
 
+const leadError = document.getElementById('leadError');
+
 leadForm.addEventListener('submit', (e) => {
   e.preventDefault();
+
+  const fields = ['leadName', 'leadCompany', 'leadEmail'].map(id => document.getElementById(id));
+  const invalid = fields.filter(el => !el.value.trim() || !el.checkValidity());
+  fields.forEach(el => el.classList.toggle('is-invalid', invalid.includes(el)));
+  leadError.hidden = invalid.length === 0;
+  if (invalid.length) {
+    invalid[0].focus();
+    return;
+  }
 
   const submitBtn = leadForm.querySelector('button[type="submit"]');
   submitBtn.disabled = true;
   submitBtn.textContent = 'Sending…';
 
+  const name = document.getElementById('leadName').value.trim();
+  const company = document.getElementById('leadCompany').value.trim();
+  const message = document.getElementById('leadMessage').value.trim();
+
+  // The sheet's Apps Script currently records only email and message, so name
+  // and company are also appended to the message until the script is updated.
   const payload = {
-    email: document.getElementById('leadEmail').value,
-    message: document.getElementById('leadMessage').value
+    name,
+    company,
+    email: document.getElementById('leadEmail').value.trim(),
+    message: `${message}\n\nFrom: ${name}, ${company}`.trim()
   };
 
   fetch(LEAD_ENDPOINT, {
