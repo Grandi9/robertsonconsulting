@@ -111,36 +111,13 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="leadTitle">
     <button type="button" class="modal-close" id="leadClose" aria-label="Close">&times;</button>
 
-    <div class="modal-body" id="leadFormState">
+    <div class="modal-body">
       <p class="modal-eyebrow">Free &middot; 45 minutes &middot; No obligation</p>
-      <h3 id="leadTitle">Book Your Free AI Opportunity Call</h3>
-      <p class="modal-sub">Tell us a little about your firm. We&rsquo;ll follow up quickly to schedule your call.</p>
-      <form id="leadForm" class="lead-form" novalidate>
-        <div class="form-row">
-          <div class="form-field">
-            <label for="leadName">Name</label>
-            <input type="text" id="leadName" name="name" required placeholder="Jane Smith" autocomplete="name">
-          </div>
-          <div class="form-field">
-            <label for="leadCompany">Company</label>
-            <input type="text" id="leadCompany" name="company" required placeholder="Company name" autocomplete="organization">
-          </div>
-        </div>
-        <label for="leadEmail">Work email</label>
-        <input type="email" id="leadEmail" name="email" required placeholder="you@company.com" autocomplete="email">
-        <label for="leadMessage">What are you hoping to solve?</label>
-        <textarea id="leadMessage" name="message" rows="2" placeholder="A couple of lines is plenty."></textarea>
-        <p class="form-error" id="leadError" hidden>Please add your name, company, and a valid email.</p>
-        <button type="submit" class="btn btn-block">Request My Free Call</button>
-      </form>
+      <h3 id="leadTitle" class="sr-only">Book Your Free AI Opportunity Call</h3>
+      <div class="lead-embed">
+        <iframe id="leadFrame" data-src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=rPp7KQZRdEa41zHndabf3El9JgRD50tNjJodwbsFV0xUOElJQ0NFNUlWVTAwWElJM0hUSzVFRlc2SyQlQCN0PWcu&amp;embed=true" title="Book Your Free AI Opportunity Call form" loading="lazy" allowfullscreen></iframe>
+      </div>
       <p class="modal-alt">Prefer email? <a href="mailto:info@robertsonconsulting.ai?subject=Free%20AI%20Opportunity%20Call">info@robertsonconsulting.ai</a></p>
-    </div>
-
-    <div class="modal-body modal-success" id="leadSuccessState" hidden>
-      <p class="modal-eyebrow">Almost Done</p>
-      <h3>Press Send in Your Email</h3>
-      <p class="modal-sub">Your email app should now be open with your details filled in. Press send and we&rsquo;ll be in touch shortly to schedule your call.</p>
-      <p class="modal-alt">Didn&rsquo;t open? <a id="leadMailtoRetry" href="mailto:info@robertsonconsulting.ai">Try again</a> or email <a href="mailto:info@robertsonconsulting.ai?subject=Free%20AI%20Opportunity%20Call">info@robertsonconsulting.ai</a></p>
     </div>
   </div>
 </div>

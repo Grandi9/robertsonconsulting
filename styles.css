@@ -1520,3 +1520,23 @@ button.announce { width: 100%; border: 0; cursor: pointer; font-family: inherit;
 @media (max-width: 640px) {
   .result-grid-2, .related-grid { grid-template-columns: 1fr; }
 }
+
+/* Microsoft Forms booking embed */
+.modal:has(.lead-embed) { max-width: 600px; padding: 40px 28px 28px; }
+.lead-embed {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+.lead-embed iframe {
+  display: block;
+  width: 100%;
+  height: min(640px, calc(100vh - 260px));
+  min-height: 420px;
+  border: 0;
+}
+@media (max-width: 480px) {
+  .modal:has(.lead-embed) { padding: 40px 14px 22px; }
+}
