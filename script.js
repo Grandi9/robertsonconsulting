@@ -1,4 +1,3 @@
-document.getElementById('year').textContent = new Date().getFullYear();
 
 const navToggle = document.getElementById('navToggle');
 const nav = document.getElementById('nav');
@@ -23,27 +22,40 @@ onScroll();
 const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (motionOk && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js-reveal');
+  const reveal = (el) => {
+    if (!el.classList.contains('reveal') || el.classList.contains('is-in')) return;
+    el.classList.add('is-in');
+    revealObserver.unobserve(el);
+    // Drop the reveal styles once done so each element's own hover
+    // transitions apply again.
+    setTimeout(() => {
+      el.classList.remove('reveal', 'is-in');
+      el.style.transitionDelay = '';
+    }, 800);
+  };
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        el.classList.add('is-in');
-        revealObserver.unobserve(el);
-        // Drop the reveal styles once done so each element's own hover
-        // transitions apply again.
-        setTimeout(() => {
-          el.classList.remove('reveal', 'is-in');
-          el.style.transitionDelay = '';
-        }, 800);
-      }
+      // Also reveal anything already scrolled past (fast scrolls and nav
+      // jumps can skip an element without it ever intersecting).
+      if (entry.isIntersecting || entry.boundingClientRect.top < 0) reveal(entry.target);
     });
   }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.why-item, .stat, .tile, .industry-tile, .result, .step, .case, .faq details')
-    .forEach((el, i) => {
-      el.classList.add('reveal');
-      el.style.transitionDelay = `${(i % 4) * 60}ms`;
-      revealObserver.observe(el);
+  const revealEls = document.querySelectorAll('.stat, .pain, .tile, .industry-tile, .result, .step, .faq details');
+  revealEls.forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = `${(i % 4) * 60}ms`;
+    revealObserver.observe(el);
+  });
+  // Safety net: on any scroll, reveal everything above the bottom of the screen.
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      revealEls.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight) reveal(el); });
+      ticking = false;
     });
+  }, { passive: true });
 }
 
 const leadOverlay = document.getElementById('leadOverlay');
