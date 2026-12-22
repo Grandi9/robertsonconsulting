@@ -132,7 +132,8 @@ leadForm.addEventListener('submit', (e) => {
   ].join('\n');
 
   const mailto = `mailto:${LEAD_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById('leadMailtoRetry').href = mailto;
+  const retry = document.getElementById('leadMailtoRetry');
+  if (retry) retry.href = mailto;
   window.location.href = mailto;
 
   leadFormState.hidden = true;
