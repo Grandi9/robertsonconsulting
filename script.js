@@ -98,44 +98,56 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !leadOverlay.hidden) closeLeadModal();
 });
 
-// Stopgap: the old Google Sheet endpoint no longer exists, so submissions open
-// a pre-filled email to info@ until the Microsoft Forms setup replaces this.
-const LEAD_EMAIL = 'info@robertsonconsulting.ai';
+// Submissions go to a small Cloudflare relay (see relay/worker.js), which saves
+// them to the company Microsoft Form; its responses sync to an Excel file in
+// SharePoint. If saving fails, the visitor is offered email instead.
+const LEAD_ENDPOINT = 'https://robertson-lead-relay.robertsonconsulting.workers.dev';
 
 const leadError = document.getElementById('leadError');
 
-leadForm.addEventListener('submit', (e) => {
+leadForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const fields = ['leadName', 'leadCompany', 'leadEmail'].map(id => document.getElementById(id));
   const invalid = fields.filter(el => !el.value.trim() || !el.checkValidity());
   fields.forEach(el => el.classList.toggle('is-invalid', invalid.includes(el)));
+  leadError.textContent = 'Please add your name, company, and a valid email.';
   leadError.hidden = invalid.length === 0;
   if (invalid.length) {
     invalid[0].focus();
     return;
   }
 
-  const name = document.getElementById('leadName').value.trim();
-  const company = document.getElementById('leadCompany').value.trim();
-  const email = document.getElementById('leadEmail').value.trim();
-  const message = document.getElementById('leadMessage').value.trim();
+  const submitBtn = leadForm.querySelector('button[type="submit"]');
+  const btnLabel = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending\u2026';
 
-  const subject = `Free AI Opportunity Call: ${name}, ${company}`;
-  const body = [
-    `Name: ${name}`,
-    `Company: ${company}`,
-    `Email: ${email}`,
-    '',
-    'What we are hoping to solve:',
-    message || '(not provided)'
-  ].join('\n');
+  const payload = {
+    name: document.getElementById('leadName').value.trim(),
+    company: document.getElementById('leadCompany').value.trim(),
+    email: document.getElementById('leadEmail').value.trim(),
+    message: document.getElementById('leadMessage').value.trim(),
+    website: (document.getElementById('leadWebsite') || {}).value || '',
+    page: location.pathname
+  };
 
-  const mailto = `mailto:${LEAD_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const retry = document.getElementById('leadMailtoRetry');
-  if (retry) retry.href = mailto;
-  window.location.href = mailto;
-
-  leadFormState.hidden = true;
-  leadSuccessState.hidden = false;
+  try {
+    // text/plain keeps this a "simple" request, so no CORS preflight is needed.
+    const res = await fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error('save failed');
+    leadFormState.hidden = true;
+    leadSuccessState.hidden = false;
+  } catch {
+    leadError.innerHTML = 'Something went wrong sending your request. Please email <a href="mailto:info@robertsonconsulting.ai?subject=Free%20AI%20Opportunity%20Call">info@robertsonconsulting.ai</a> and we&rsquo;ll get right back to you.';
+    leadError.hidden = false;
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = btnLabel;
+  }
 });

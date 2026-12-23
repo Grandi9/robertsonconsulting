@@ -388,6 +388,7 @@
         <input type="email" id="leadEmail" name="email" required placeholder="you@company.com" autocomplete="email">
         <label for="leadMessage">What are you hoping to solve?</label>
         <textarea id="leadMessage" name="message" rows="2" placeholder="A couple of lines is plenty."></textarea>
+        <div class="hp-field" aria-hidden="true"><label for="leadWebsite">Website</label><input type="text" id="leadWebsite" name="website" tabindex="-1" autocomplete="off"></div>
         <p class="form-error" id="leadError" hidden>Please add your name, company, and a valid email.</p>
         <button type="submit" class="btn btn-block">Request My Free Call</button>
       </form>
@@ -395,10 +396,9 @@
     </div>
 
     <div class="modal-body modal-success" id="leadSuccessState" hidden>
-      <p class="modal-eyebrow">Almost Done</p>
-      <h3>Press Send in Your Email</h3>
-      <p class="modal-sub">Your email app should now be open with your details filled in. Press send and we&rsquo;ll be in touch shortly to schedule your call.</p>
-      <p class="modal-alt">Didn&rsquo;t open? <a id="leadMailtoRetry" href="mailto:info@robertsonconsulting.ai">Try again</a> or email <a href="mailto:info@robertsonconsulting.ai?subject=Free%20AI%20Opportunity%20Call">info@robertsonconsulting.ai</a></p>
+      <p class="modal-eyebrow">Thank You</p>
+      <h3>Request Received</h3>
+      <p class="modal-sub">We&rsquo;ll be in touch shortly to schedule your free AI Opportunity Call.</p>
     </div>
   </div>
 </div>
