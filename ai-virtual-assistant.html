@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Virtual Assistant for Insurance Agencies (AI-VA) | Robertson Consulting</title>
-<meta name="description" content="AI-VA is an AI virtual assistant for insurance agencies. It handles routine Applied Epic work like filing carrier emails and building expiration reports, with people reviewing exceptions.">
+<meta name="description" content="AI-VA works the Applied Epic activity inbox for insurance agencies. At one independent agency it handles about 85% of daily VA action items through the Epic APIs and SDK, taking the team from 4 VAs to 1.">
 <link rel="canonical" href="https://robertsonconsulting.ai/ai-virtual-assistant.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robertson Consulting">
 <meta property="og:url" content="https://robertsonconsulting.ai/ai-virtual-assistant.html">
 <meta property="og:title" content="AI Virtual Assistant for Insurance Agencies (AI-VA) | Robertson Consulting">
-<meta property="og:description" content="AI-VA is an AI virtual assistant for insurance agencies. It handles routine Applied Epic work like filing carrier emails and building expiration reports, with people reviewing exceptions.">
+<meta property="og:description" content="AI-VA works the Applied Epic activity inbox for insurance agencies. At one independent agency it handles about 85% of daily VA action items through the Epic APIs and SDK, taking the team from 4 VAs to 1.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AI Virtual Assistant for Insurance Agencies (AI-VA) | Robertson Consulting">
-<meta name="twitter:description" content="AI-VA is an AI virtual assistant for insurance agencies. It handles routine Applied Epic work like filing carrier emails and building expiration reports, with people reviewing exceptions.">
+<meta name="twitter:description" content="AI-VA works the Applied Epic activity inbox for insurance agencies. At one independent agency it handles about 85% of daily VA action items through the Epic APIs and SDK, taking the team from 4 VAs to 1.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
@@ -24,7 +24,7 @@
   "@type": "Service",
   "name": "AI-VA: AI Virtual Assistant for Insurance Agencies",
   "serviceType": "AI virtual assistant for insurance agencies",
-  "description": "AI-VA is an AI virtual assistant for insurance agencies. It handles routine Applied Epic work like filing carrier emails and building expiration reports, with people reviewing exceptions.",
+  "description": "AI-VA works the Applied Epic activity inbox for insurance agencies. At one independent agency it handles about 85% of daily VA action items through the Epic APIs and SDK, taking the team from 4 VAs to 1.",
   "url": "https://robertsonconsulting.ai/ai-virtual-assistant.html",
   "areaServed": "US",
   "audience": {
@@ -49,47 +49,47 @@
       "name": "What is AI-VA?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "AI-VA is an AI virtual assistant we set up for insurance agencies. It handles routine tasks in your agency management system, such as filing carrier emails and building expiration reports."
+        "text": "AI-VA is a custom-built AI agent that works your Applied Epic activity inbox. It reads each open activity, applies your agency's rules for that activity code, and closes, renames, files, moves, or routes it through the official Epic APIs and SDK."
       }
     },
     {
       "@type": "Question",
-      "name": "How is AI-VA different from a human virtual assistant?",
+      "name": "How much of the VA work can it handle?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It works from your live data, follows the same steps every time, and handles volume spikes without extra staff. It does not replace judgment: exceptions go to your team."
+        "text": "At one independent agency, about 85% of the daily personal lines action items. One VA handles the other 15%: carrier sites behind 2FA, judgment-call cancellations, documents that don't say what changed, and agency-bill invoicing."
       }
     },
     {
       "@type": "Question",
-      "name": "Does AI-VA work with Applied Epic?",
+      "name": "Does it work through official Applied Epic access?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. AI-VA is built around agencies running Applied Epic. We are independent and not affiliated with Applied Systems."
+        "text": "Yes. It uses an app in Applied Dev Center with the Epic APIs (Activities, Attachments, Policy, Client) and the Epic SDK Module. We are independent and not affiliated with Applied Systems."
       }
     },
     {
       "@type": "Question",
-      "name": "What happens when AI-VA is not sure?",
+      "name": "How do you keep it safe?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It sends the item to a person on your team to review instead of guessing."
+        "text": "Every new rule goes dry run, then one item, then all. It re-reads each record before writing and skips anything someone has open or changed. Every change is logged with before and after and can be undone. The mailbox is read-only, and it never types or stores passwords."
       }
     },
     {
       "@type": "Question",
-      "name": "Is our client data safe?",
+      "name": "What happens when it isn't sure?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We design AI-VA so client data stays in systems your agency controls, with access limited to what each task needs."
+        "text": "It doesn't guess. Anything outside the approved rules goes on a short daily review list for your VA or account manager."
       }
     },
     {
       "@type": "Question",
-      "name": "How do we get started?",
+      "name": "How long does it take to start?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Book a free AI Opportunity Call. We will look at your VA workload and tell you honestly what AI can take on."
+        "text": "From the first live run to a daily schedule took about 2 weeks. You need Applied Dev Center access, read access to the shared VA mailbox, your procedure manual, and sign-off on each rule before it goes live."
       }
     }
   ]
@@ -150,121 +150,206 @@
     <div class="wrap service-hero-grid">
       <div>
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> AI Virtual Assistant (AI-VA)</nav>
-        <p class="section-eyebrow">AI-VA &middot; AI Virtual Assistant</p>
-        <h1>An AI virtual assistant for your agency, working inside Applied Epic</h1>
-        <p class="page-hero-sub">AI-VA takes on the routine work a virtual assistant would do in your agency management system, such as filing carrier emails and building expiration reports, and sends anything uncertain to your team.</p>
+        <p class="section-eyebrow">AI-VA &middot; Applied Epic Use Case</p>
+        <h1>AI-VA works the Epic activity inbox: 4 VAs become 1</h1>
+        <p class="page-hero-sub">An independent agency on Applied Epic moved its personal lines VA work to AI-VA. About 85% of the daily inbox now runs through Applied&rsquo;s Epic APIs and SDK. One VA handles the other 15%.</p>
         <div class="hero-actions">
           <button type="button" class="btn btn-arrow js-open-lead">Book Your Free AI Opportunity Call</button>
         </div>
       </div>
-      <aside class="service-hero-card" aria-label="What AI-VA handles">
-        <p class="seat-label">What AI-VA handles</p>
+      <aside class="service-hero-card" aria-label="Every weekday">
+        <p class="seat-label">Every weekday</p>
         <ul class="check-list">
-          <li>Files carrier emails and attachments to the right client</li>
-          <li>Builds expiration and renewal reports from live data</li>
-          <li>Tracks retention against your goals</li>
-          <li>Flags exceptions for a person to review</li>
+          <li><strong>6:40 AM&nbsp;</strong> Plan: reads every open item and does a dry run</li>
+          <li><strong>7:40 AM&nbsp;</strong> Work: files mail, closes, renames, routes</li>
+          <li><strong>8:10 AM&nbsp;</strong> Report: daily summary to the agency&rsquo;s SharePoint</li>
         </ul>
       </aside>
     </div>
   </section>
 
+  <section class="stats" aria-label="Results at a glance">
+    <div class="wrap stats-grid stats-grid-4">
+      <div class="stat">
+        <span class="stat-num">~120</span>
+        <span class="stat-label">Epic activities closed per business day by the VA team before</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">85%</span>
+        <span class="stat-label">Of action items handled by AI-VA through the Epic APIs and SDK</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4 &rarr; 1</span>
+        <span class="stat-label">VAs needed for the remaining carrier-site and judgment work</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">~6,200</span>
+        <span class="stat-label">VA hours a year freed (estimate)</span>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap">
-      <p class="section-eyebrow">Why AI-VA</p>
-      <h2 class="section-title">A virtual assistant built for agency work</h2>
-      <p class="section-intro">Configured for your agency&rsquo;s workflows and systems, not a generic chatbot.</p>
-      <div class="tile-grid">
-        <div class="tile">
-          <h3>Works in your systems</h3>
-          <p>Built around Applied Epic and the way your agency already files, tracks, and reports.</p>
-        </div>
-        <div class="tile">
-          <h3>No hand-offs to manage</h3>
-          <p>No instructions to write up and send overseas, and no waiting on someone else&rsquo;s schedule.</p>
-        </div>
-        <div class="tile">
-          <h3>People stay in control</h3>
-          <p>Anything it is unsure about goes to a person on your team to decide.</p>
-        </div>
-        <div class="tile">
-          <h3>Scales with volume</h3>
-          <p>Renewal season and month-end spikes do not need extra hires or overtime.</p>
-        </div>
-        <div class="tile">
-          <h3>Checks built in</h3>
-          <p>Reports tie back to source data, so you can see where every number came from.</p>
-        </div>
-        <div class="tile">
-          <h3>Set up and supported</h3>
-          <p>We configure it with your team, measure the results, and keep tuning it.</p>
-        </div>
-      </div>
+      <p class="section-eyebrow">The Problem</p>
+      <h2 class="section-title">One repeated check, thousands of times a month</h2>
+      <p class="section-intro">Every carrier download, eDoc, change request and cancellation lands in a VA&rsquo;s Epic activity inbox. One VA closed 2,764 activities in 30 days. When that VA was out for a week, 467 items piled up. Most of it is one repeated check: is the carrier document on the policy, named correctly, with a matching premium? Then close.</p>
     </div>
   </section>
 
   <section class="section section-alt">
-    <div class="wrap">
-      <p class="section-eyebrow">Client Results</p>
-      <h2 class="section-title">Agency automation in production</h2>
-      <div class="result-grid result-grid-2">
-        <article class="result">
-          <p class="result-client">Independent insurance agency</p>
-          <h3>Applied Epic automation</h3>
-          <p>Connected AI to the agency&rsquo;s Applied Epic system to fill expiration reports from live data, report retention against a 95% goal, and file carrier emails to the right client record, work that used to take an assistant much of the day.</p>
-          <p class="result-outcome">Leadership asked for a Commercial Lines version after the first report.</p>
-        </article>
-        <article class="result">
-          <p class="result-client">Insurance brokerage</p>
-          <h3>Quarterly sales bonus process</h3>
-          <p>A rep bonus process that lived in spreadsheets only a couple of people understood now runs as a repeatable quarterly process, with checks that tie every rep&rsquo;s number back to the source data.</p>
-          <p class="result-outcome">The client extended the work to a second division.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
     <div class="wrap">
       <p class="section-eyebrow">How It Works</p>
-      <h2 class="section-title">How AI-VA gets set up in your agency</h2>
-      <ol class="steps">
-        <li class="step"><span class="step-num">01</span><h3>Free Call</h3><p>45 minutes to see which VA tasks in your agency suit AI.</p></li>
-        <li class="step"><span class="step-num">02</span><h3>Map the Work</h3><p>We document the tasks step by step and agree what the assistant handles and what a person approves.</p></li>
-        <li class="step"><span class="step-num">03</span><h3>Pilot</h3><p>AI-VA takes on one workflow first, with your team checking its work.</p></li>
-        <li class="step"><span class="step-num">04</span><h3>Expand</h3><p>Add more tasks, lines of business, or offices once the pilot proves out.</p></li>
-      </ol>
+      <h2 class="section-title">A custom-built agent between the inbox and Epic</h2>
+      <div class="tile-grid">
+        <div class="tile">
+          <h3>Reads the work</h3>
+          <p>Open activities from the Epic activity inbox through the Activities API, plus signed apps, decs and notices from the shared mailbox, read-only via Microsoft 365.</p>
+        </div>
+        <div class="tile">
+          <h3>Applies your rules</h3>
+          <p>Agency rules per activity code. Reads carrier PDFs for premium and what changed. Re-checks every item it touched and logs every change with undo.</p>
+        </div>
+        <div class="tile">
+          <h3>Acts in Epic</h3>
+          <p>Closes, renames, files, moves, reassigns and creates activities through the official Epic APIs and the Epic SDK Module.</p>
+        </div>
+        <div class="tile">
+          <h3>Hands off the rest</h3>
+          <p>One VA gets a carrier PDF list, the daily report, and a short review list of anything that needs a person.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="section-eyebrow">Who Does What</p>
+      <h2 class="section-title">What&rsquo;s automated, and what stays with a person</h2>
+      <div class="split-cards">
+        <div class="split-card split-card-ai">
+          <h3>85% AI-VA</h3>
+          <ul>
+            <li>Carrier downloads whose document is already in Epic</li>
+            <li>Renaming and filing to the agency&rsquo;s convention</li>
+            <li>Change requests confirmed by a carrier eDoc</li>
+            <li>Signed paperwork from the shared mailbox</li>
+            <li>Non-pay notices, clear-cut cancellation statuses</li>
+            <li>Routing renewal increases to the right team</li>
+          </ul>
+        </div>
+        <div class="split-card split-card-person">
+          <h3>15% One VA</h3>
+          <ul>
+            <li>Carrier PDFs behind 2FA or pop-up sites</li>
+            <li>Cancellations where the reason is a judgment call</li>
+            <li>Carrier documents that don&rsquo;t say what changed</li>
+            <li>Agency-bill invoicing and reinstatements</li>
+            <li>The short daily &ldquo;needs attention&rdquo; list</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section section-alt">
+    <div class="wrap">
+      <p class="section-eyebrow">Rules by Activity Code</p>
+      <h2 class="section-title">Your procedure manual, applied every morning</h2>
+      <p class="section-intro">Each rule is approved by the agency before it writes to Epic. Rules follow the agency&rsquo;s own procedure manual: naming, carrier codes and folders.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">Activity</th><th scope="col">What AI-VA does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Renewal downloaded (DREN)</th><td>Dec named: close. Not named: rename, move to Dec Pages, close. Agency bill: to the AM with a payment follow-up.</td></tr>
+            <tr><th scope="row">New policy downloaded (DNEW)</th><td>Dec named, line status NEW, producer/broker filled: close.</td></tr>
+            <tr><th scope="row">Carrier eDocs (EPCH, EREN)</th><td>Reads the carrier PDF, renames to the convention, moves to Endorsements, closes.</td></tr>
+            <tr><th scope="row">Carrier change (DPCH)</th><td>Carrier document in Epic: close. Otherwise it goes on the VA&rsquo;s carrier PDF list.</td></tr>
+            <tr><th scope="row">AM change request (CHGE)</th><td>Closes when a carrier document confirms it. Nothing back a week after the effective date: back to the AM.</td></tr>
+            <tr><th scope="row">New line added (APOL)</th><td>Checks NEW/REN note, line status, signed app, dec and producer/broker split, then closes or routes.</td></tr>
+            <tr><th scope="row">Cancellations (CPOL, DCAN)</th><td>Line status fits the carrier&rsquo;s reason and a signed request is on file: close. Non-pay still active: to the AM.</td></tr>
+            <tr><th scope="row">Renewal increase (DPRI)</th><td>Adds a note with expiring vs renewal premium and moves it to the AM&rsquo;s team.</td></tr>
+            <tr><th scope="row">Mailbox</th><td>Files signed apps and cancellation requests onto the policy; turns carrier non-pay notices into urgent AM activities.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="section-eyebrow">Estimated Time Savings</p>
+      <h2 class="section-title">From 4 full-time VAs to 1</h2>
+      <p class="section-intro">This is an estimate: actual hours depend on the agency&rsquo;s activity volume and carrier mix.</p>
+      <div class="table-wrap">
+        <table class="data-table data-table-num">
+          <thead><tr><th scope="col">VA time</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Saved</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Per week</th><td>160 hrs (4 VAs &times; 40)</td><td>40 hrs (1 VA)</td><td><strong>120 hrs</strong></td></tr>
+            <tr><th scope="row">Per month</th><td>~690 hrs</td><td>~175 hrs</td><td><strong>~520 hrs</strong></td></tr>
+            <tr><th scope="row">Per year</th><td>8,320 hrs</td><td>2,080 hrs</td><td><strong>~6,240 hrs</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">The freed hours can go to service, retention and new business, or to scaling without adding VA headcount.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="split-cards">
+        <div class="split-card">
+          <h3>Built to be safe</h3>
+          <ul>
+            <li><strong>Dry run, one item, then all</strong> for every new rule.</li>
+            <li><strong>Fresh read before each write:</strong> if someone has the record open or changed it, AI-VA skips it and retries tomorrow.</li>
+            <li><strong>Every change logged</strong> with before and after, and can be undone.</li>
+            <li><strong>Read-only mailbox.</strong> It never types or stores passwords.</li>
+            <li><strong>First live run:</strong> 93 closed, all 93 re-checked in Epic that night.</li>
+          </ul>
+        </div>
+        <div class="split-card">
+          <h3>What it takes to start</h3>
+          <ul>
+            <li>An app in Applied Dev Center with the Epic APIs (Activities, Attachments, Policy, Client) and the Epic SDK Module.</li>
+            <li>Read access to the shared VA mailbox in Microsoft 365.</li>
+            <li>Your procedure manual: naming, carrier codes, folders.</li>
+            <li>One VA for carrier-site work, and sign-off on each rule before it goes live.</li>
+            <li>From first live run to a daily schedule: about 2 weeks.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap faq-wrap">
       <p class="section-eyebrow">FAQ</p>
-      <h2 class="section-title">AI virtual assistant questions</h2>
+      <h2 class="section-title">AI-VA questions</h2>
       <div class="faq">
         <details>
           <summary>What is AI-VA?</summary>
-          <p>AI-VA is an AI virtual assistant we set up for insurance agencies. It handles routine tasks in your agency management system, such as filing carrier emails and building expiration reports.</p>
+          <p>AI-VA is a custom-built AI agent that works your Applied Epic activity inbox. It reads each open activity, applies your agency&rsquo;s rules for that activity code, and closes, renames, files, moves, or routes it through the official Epic APIs and SDK.</p>
         </details>
         <details>
-          <summary>How is AI-VA different from a human virtual assistant?</summary>
-          <p>It works from your live data, follows the same steps every time, and handles volume spikes without extra staff. It does not replace judgment: exceptions go to your team.</p>
+          <summary>How much of the VA work can it handle?</summary>
+          <p>At one independent agency, about 85% of the daily personal lines action items. One VA handles the other 15%: carrier sites behind 2FA, judgment-call cancellations, documents that don&rsquo;t say what changed, and agency-bill invoicing.</p>
         </details>
         <details>
-          <summary>Does AI-VA work with Applied Epic?</summary>
-          <p>Yes. AI-VA is built around agencies running Applied Epic. We are independent and not affiliated with Applied Systems.</p>
+          <summary>Does it work through official Applied Epic access?</summary>
+          <p>Yes. It uses an app in Applied Dev Center with the Epic APIs (Activities, Attachments, Policy, Client) and the Epic SDK Module. We are independent and not affiliated with Applied Systems.</p>
         </details>
         <details>
-          <summary>What happens when AI-VA is not sure?</summary>
-          <p>It sends the item to a person on your team to review instead of guessing.</p>
+          <summary>How do you keep it safe?</summary>
+          <p>Every new rule goes dry run, then one item, then all. It re-reads each record before writing and skips anything someone has open or changed. Every change is logged with before and after and can be undone. The mailbox is read-only, and it never types or stores passwords.</p>
         </details>
         <details>
-          <summary>Is our client data safe?</summary>
-          <p>We design AI-VA so client data stays in systems your agency controls, with access limited to what each task needs.</p>
+          <summary>What happens when it isn&rsquo;t sure?</summary>
+          <p>It doesn&rsquo;t guess. Anything outside the approved rules goes on a short daily review list for your VA or account manager.</p>
         </details>
         <details>
-          <summary>How do we get started?</summary>
-          <p>Book a free AI Opportunity Call. We will look at your VA workload and tell you honestly what AI can take on.</p>
+          <summary>How long does it take to start?</summary>
+          <p>From the first live run to a daily schedule took about 2 weeks. You need Applied Dev Center access, read access to the shared VA mailbox, your procedure manual, and sign-off on each rule before it goes live.</p>
         </details>
       </div>
     </div>
@@ -282,7 +367,7 @@
 
   <section id="contact" class="section section-dark final-cta">
     <div class="wrap contact-wrap">
-      <h2 class="section-title light">See what an AI virtual assistant could take off your team.</h2>
+      <h2 class="section-title light">See how much of your Epic inbox AI-VA could take on.</h2>
       <p class="contact-role">45 minutes with a senior technology leader. Your top opportunities, ranked by payback. No pitch, no obligation.</p>
       <button type="button" class="btn btn-light btn-arrow js-open-lead">Book Your Free AI Opportunity Call</button>
       <div class="contact-links">
