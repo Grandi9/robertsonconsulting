@@ -479,6 +479,10 @@ a { color: inherit; text-decoration: none; }
 
 .result h3 { font-size: 1.2rem; margin-bottom: 10px; }
 
+/* A lone card on the last row spans the row */
+.result-grid > .result:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+.result-grid > .result:last-child:nth-child(3n+1) > p { max-width: 760px; }
+
 .result > p:not(.result-client):not(.result-outcome) {
   color: var(--ink-soft);
   font-size: 0.92rem;
@@ -1557,4 +1561,58 @@ button.announce { width: 100%; border: 0; cursor: pointer; font-family: inherit;
   .stats-grid-4 { grid-template-columns: 1fr; }
   .split-cards { grid-template-columns: 1fr; }
   .data-table tbody th { white-space: normal; }
+}
+
+/* Engagement models (How It Works) */
+
+.engage-block { margin-top: 64px; }
+.engage-title { font-size: 1.5rem; margin-bottom: 8px; }
+.engage-intro { color: var(--ink-soft); max-width: 640px; margin-bottom: 28px; }
+.engage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.engage {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(19, 31, 56, 0.06);
+  padding: 28px 26px 24px;
+}
+.engage h4 {
+  font-family: 'Inter Tight', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--navy);
+  font-size: 1.2rem;
+  margin: 0 0 14px;
+}
+.engage ul { list-style: none; padding: 0; margin: 0 0 20px; }
+.engage li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin-bottom: 7px;
+}
+.engage li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.engage-out {
+  margin: auto 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+@media (max-width: 900px) {
+  .engage-grid { grid-template-columns: 1fr; }
 }
