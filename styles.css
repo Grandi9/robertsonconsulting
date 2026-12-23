@@ -1524,3 +1524,37 @@ button.announce { width: 100%; border: 0; cursor: pointer; font-family: inherit;
 /* Spam trap: hidden from people, visible to bots */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-error a { color: inherit; font-weight: 600; text-decoration: underline; }
+
+/* AI-VA use case page */
+.stats-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.service-hero-card .check-list li strong { color: var(--accent); white-space: nowrap; margin-right: 6px; }
+.split-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 8px; }
+.split-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+}
+.split-card h3 { margin: 0 0 14px; font-size: 1.15rem; color: var(--navy); }
+.split-card ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--ink-soft); }
+.split-card li strong { color: var(--ink); }
+.split-card-ai { background: var(--navy); border-color: var(--navy); }
+.split-card-ai h3 { color: var(--accent); }
+.split-card-ai ul { color: rgba(255, 255, 255, 0.88); }
+.split-card-person h3 { color: var(--accent-ink); }
+.table-wrap { overflow-x: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.data-table thead th { background: var(--navy); color: #fff; text-align: left; font-weight: 600; padding: 14px 18px; }
+.data-table tbody th, .data-table tbody td { padding: 14px 18px; border-top: 1px solid var(--line); vertical-align: top; text-align: left; }
+.data-table tbody th { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.data-table tbody td { color: var(--ink-soft); }
+.data-table tbody td strong { color: var(--accent-ink); }
+.table-note { margin: 14px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+@media (max-width: 960px) {
+  .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .stats-grid-4 { grid-template-columns: 1fr; }
+  .split-cards { grid-template-columns: 1fr; }
+  .data-table tbody th { white-space: normal; }
+}
