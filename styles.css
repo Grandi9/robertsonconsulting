@@ -1520,3 +1520,7 @@ button.announce { width: 100%; border: 0; cursor: pointer; font-family: inherit;
 @media (max-width: 640px) {
   .result-grid-2, .related-grid { grid-template-columns: 1fr; }
 }
+
+/* Spam trap: hidden from people, visible to bots */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-error a { color: inherit; font-weight: 600; text-decoration: underline; }
