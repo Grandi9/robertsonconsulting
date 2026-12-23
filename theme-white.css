@@ -89,3 +89,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .nav { background: #fff; border-bottom: 1px solid var(--line); }
   .nav a { border-bottom-color: var(--line); }
 }
+
+/* Softer background */
+:root { --line: #e5e0da; --foot: #f0ece6; }
+body, .hero, .page-hero, .stats, .section, .section-alt, .section-dark { background: #faf8f5; }
+.engage { background: #fff; border-radius: 10px; box-shadow: none; }
+@media (min-width: 961px) { #approach .steps { grid-template-columns: repeat(3, 1fr); } }
