@@ -60,22 +60,28 @@ if (motionOk && 'IntersectionObserver' in window) {
 
 const leadOverlay = document.getElementById('leadOverlay');
 const leadClose = document.getElementById('leadClose');
-const leadFrame = document.getElementById('leadFrame');
+const leadForm = document.getElementById('leadForm');
+const leadFormState = document.getElementById('leadFormState');
+const leadSuccessState = document.getElementById('leadSuccessState');
 
-// Lead capture runs on Microsoft Forms: responses go to the Website Leads
-// Excel file in SharePoint. The form loads only when the pop-up first opens.
 function openLeadModal() {
-  if (leadFrame && !leadFrame.src) leadFrame.src = leadFrame.dataset.src;
   leadOverlay.hidden = false;
   requestAnimationFrame(() => leadOverlay.classList.add('is-visible'));
   document.body.style.overflow = 'hidden';
-  leadClose.focus();
+  document.getElementById('leadName').focus();
 }
 
 function closeLeadModal() {
   leadOverlay.classList.remove('is-visible');
   document.body.style.overflow = '';
-  setTimeout(() => { leadOverlay.hidden = true; }, 180);
+  setTimeout(() => {
+    leadOverlay.hidden = true;
+    leadForm.reset();
+    leadError.hidden = true;
+    leadForm.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+    leadFormState.hidden = false;
+    leadSuccessState.hidden = true;
+  }, 180);
 }
 
 document.querySelectorAll('.js-open-lead').forEach(btn => {
@@ -90,4 +96,46 @@ leadOverlay.addEventListener('click', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !leadOverlay.hidden) closeLeadModal();
+});
+
+// Stopgap: the old Google Sheet endpoint no longer exists, so submissions open
+// a pre-filled email to info@ until the Microsoft Forms setup replaces this.
+const LEAD_EMAIL = 'info@robertsonconsulting.ai';
+
+const leadError = document.getElementById('leadError');
+
+leadForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const fields = ['leadName', 'leadCompany', 'leadEmail'].map(id => document.getElementById(id));
+  const invalid = fields.filter(el => !el.value.trim() || !el.checkValidity());
+  fields.forEach(el => el.classList.toggle('is-invalid', invalid.includes(el)));
+  leadError.hidden = invalid.length === 0;
+  if (invalid.length) {
+    invalid[0].focus();
+    return;
+  }
+
+  const name = document.getElementById('leadName').value.trim();
+  const company = document.getElementById('leadCompany').value.trim();
+  const email = document.getElementById('leadEmail').value.trim();
+  const message = document.getElementById('leadMessage').value.trim();
+
+  const subject = `Free AI Opportunity Call: ${name}, ${company}`;
+  const body = [
+    `Name: ${name}`,
+    `Company: ${company}`,
+    `Email: ${email}`,
+    '',
+    'What we are hoping to solve:',
+    message || '(not provided)'
+  ].join('\n');
+
+  const mailto = `mailto:${LEAD_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const retry = document.getElementById('leadMailtoRetry');
+  if (retry) retry.href = mailto;
+  window.location.href = mailto;
+
+  leadFormState.hidden = true;
+  leadSuccessState.hidden = false;
 });
