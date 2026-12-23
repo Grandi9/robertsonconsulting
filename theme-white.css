@@ -1,0 +1,91 @@
+/* Robertson Consulting: "White only" theme.
+   Load AFTER styles.css on every page. Delete the link tag to undo. */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400&display=swap');
+
+:root {
+  --navy: #212427;
+  --navy-dark: #212427;
+  --charcoal: #5c6166;
+  --paper: #ffffff;
+  --paper-alt: #ffffff;
+  --ink: #212427;
+  --ink-soft: #5c6166;
+  --line: #dfe2e4;
+  --accent: #076652;
+  --accent-ink: #076652;
+  --accent-deep: #054a3c;
+  --foot: #f3f4f5;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+}
+
+/* Serif headlines */
+h1, .section-title, .problem-close, .stat-num, .page-hero h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; }
+.hero h1 { text-wrap: balance; font-weight: 400; line-height: 1.12; letter-spacing: -0.015em; }
+.hero h1 .hl { color: inherit; }
+h3, .brand { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+
+/* Header */
+.announce { display: none; }
+.header-bar { background: #fff; border-bottom: 1px solid var(--line); }
+.site-header, .site-header.is-scrolled { box-shadow: none; }
+.brand { color: var(--ink); }
+.nav a { color: var(--ink); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
+.nav-cta, .nav-cta:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.nav-cta:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.nav-toggle span { background: var(--ink); }
+
+/* Buttons */
+.btn, .nav-cta { border-radius: 6px; }
+.btn, .btn-light { background: var(--accent); color: #fff; box-shadow: none; }
+.btn:hover, .btn-light:hover { background: var(--accent-deep); color: #fff; }
+
+/* White sections, separated by thin lines */
+.hero, .page-hero, .section, .section-alt, .section-dark { background: #fff; }
+.section, .section-dark { border-top: 1px solid var(--line); }
+.section-title.light { color: var(--ink); }
+.contact-role { color: var(--ink-soft); }
+.contact-links { color: var(--ink); }
+.contact-links a { border-bottom-color: var(--accent); }
+.contact-links a:hover { border-color: var(--accent-deep); }
+
+/* Stats */
+.stats { background: #fff; border-top: 1px solid var(--line); }
+.stat { border-left-color: var(--accent); }
+.stat-num { color: var(--ink); }
+.stat-label { color: var(--ink-soft); }
+
+/* Cards: flat, white, thin border */
+.seat-card, .service-hero-card, .result, .industry-tile, .tile, .step, .pain,
+.logo-tile, .guarantee, .events-card, .split-card, .split-card-ai, .offer-stack li {
+  background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: none;
+}
+.industry-tile:hover, .tile:hover, .logo-tile:hover { box-shadow: none; transform: none; border-color: var(--accent); }
+.seat-list li, .seat-list li:first-child, .service-hero-card .check-list li { border-color: var(--line); color: var(--ink); }
+.seat-foot, .offer-intro, .offer-stack p { color: var(--ink-soft); }
+.offer-stack h3 { color: var(--ink); }
+.split-card-ai ul { color: var(--ink-soft); }
+.check-list li::before {
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12 4 4 8-8' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* Icons, numbers and tags */
+.industry-icon, .step-num, .guarantee-seal, .pain-x { background: var(--foot); color: var(--accent); }
+.chips li { background: var(--foot); border-color: var(--line); color: var(--ink); }
+.data-table thead th { background: var(--foot); color: var(--ink); }
+.modal { border-radius: 12px; box-shadow: 0 20px 50px rgba(33, 36, 39, 0.2); }
+.modal-overlay { background: rgba(33, 36, 39, 0.5); }
+
+/* Footer */
+.site-footer { background: var(--foot); border-top: 1px solid var(--line); }
+.site-footer p, .site-footer .footer-note { color: var(--ink-soft); }
+.footer-links a { color: var(--ink); }
+.footer-links a:hover, .footer-links a[aria-current="page"] { color: var(--accent); }
+
+/* Visible keyboard focus */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .nav { background: #fff; border-bottom: 1px solid var(--line); }
+  .nav a { border-bottom-color: var(--line); }
+}
