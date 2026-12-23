@@ -49,7 +49,7 @@
       "name": "What is AI-VA?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "AI-VA is a custom-built AI agent that works your Applied Epic activity inbox. It reads each open activity, applies your agency's rules for that activity code, and closes, renames, files, moves, or routes it through the official Epic APIs and SDK."
+        "text": "AI-VA is a custom-built AI agent that works your Applied Epic activity inbox. It reads each open activity, applies your agency's rules for that type of activity, and closes, renames, files, moves, or routes it through the official Epic APIs and SDK."
       }
     },
     {
@@ -208,7 +208,7 @@
         </div>
         <div class="tile">
           <h3>Applies your rules</h3>
-          <p>Agency rules per activity code. Reads carrier PDFs for premium and what changed. Re-checks every item it touched and logs every change with undo.</p>
+          <p>Your agency&rsquo;s rules for each type of activity. Reads carrier PDFs for premium and what changed. Re-checks every item it touched and logs every change with undo.</p>
         </div>
         <div class="tile">
           <h3>Acts in Epic</h3>
@@ -254,22 +254,20 @@
 
   <section class="section section-alt">
     <div class="wrap">
-      <p class="section-eyebrow">Rules by Activity Code</p>
+      <p class="section-eyebrow">Rules by Activity Type</p>
       <h2 class="section-title">Your procedure manual, applied every morning</h2>
-      <p class="section-intro">Each rule is approved by the agency before it writes to Epic. Rules follow the agency&rsquo;s own procedure manual: naming, carrier codes and folders.</p>
+      <p class="section-intro">Each rule is approved by the agency before it writes to Epic. Rules follow the agency&rsquo;s own procedure manual for naming and filing.</p>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th scope="col">Activity</th><th scope="col">What AI-VA does</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Renewal downloaded (DREN)</th><td>Dec named: close. Not named: rename, move to Dec Pages, close. Agency bill: to the AM with a payment follow-up.</td></tr>
-            <tr><th scope="row">New policy downloaded (DNEW)</th><td>Dec named, line status NEW, producer/broker filled: close.</td></tr>
-            <tr><th scope="row">Carrier eDocs (EPCH, EREN)</th><td>Reads the carrier PDF, renames to the convention, moves to Endorsements, closes.</td></tr>
-            <tr><th scope="row">Carrier change (DPCH)</th><td>Carrier document in Epic: close. Otherwise it goes on the VA&rsquo;s carrier PDF list.</td></tr>
-            <tr><th scope="row">AM change request (CHGE)</th><td>Closes when a carrier document confirms it. Nothing back a week after the effective date: back to the AM.</td></tr>
-            <tr><th scope="row">New line added (APOL)</th><td>Checks NEW/REN note, line status, signed app, dec and producer/broker split, then closes or routes.</td></tr>
-            <tr><th scope="row">Cancellations (CPOL, DCAN)</th><td>Line status fits the carrier&rsquo;s reason and a signed request is on file: close. Non-pay still active: to the AM.</td></tr>
-            <tr><th scope="row">Renewal increase (DPRI)</th><td>Adds a note with expiring vs renewal premium and moves it to the AM&rsquo;s team.</td></tr>
-            <tr><th scope="row">Mailbox</th><td>Files signed apps and cancellation requests onto the policy; turns carrier non-pay notices into urgent AM activities.</td></tr>
+            <tr><th scope="row">Renewals and new policies</th><td>Confirms the dec is on the policy and named correctly. If not, renames and files it, then closes.</td></tr>
+            <tr><th scope="row">Carrier eDocs and changes</th><td>Reads the carrier PDF to see what changed, files it, and closes. Anything it can&rsquo;t confirm goes to the VA.</td></tr>
+            <tr><th scope="row">Account manager change requests</th><td>Closes once a carrier document confirms the change. If nothing comes back, it goes back to the AM.</td></tr>
+            <tr><th scope="row">New lines of business</th><td>Checks status, signed paperwork and producer details, then closes or routes.</td></tr>
+            <tr><th scope="row">Cancellations</th><td>Closes when the status and paperwork line up. Non-pay and unclear reasons go to a person.</td></tr>
+            <tr><th scope="row">Renewal increases</th><td>Notes the premium change and routes it to the AM&rsquo;s team.</td></tr>
+            <tr><th scope="row">Shared mailbox</th><td>Files signed paperwork onto the policy and flags urgent carrier notices for the AM.</td></tr>
           </tbody>
         </table>
       </div>
@@ -313,7 +311,7 @@
           <ul>
             <li>An app in Applied Dev Center with the Epic APIs (Activities, Attachments, Policy, Client) and the Epic SDK Module.</li>
             <li>Read access to the shared VA mailbox in Microsoft 365.</li>
-            <li>Your procedure manual: naming, carrier codes, folders.</li>
+            <li>Your procedure manual for naming and filing.</li>
             <li>One VA for carrier-site work, and sign-off on each rule before it goes live.</li>
             <li>From first live run to a daily schedule: about 2 weeks.</li>
           </ul>
@@ -329,7 +327,7 @@
       <div class="faq">
         <details>
           <summary>What is AI-VA?</summary>
-          <p>AI-VA is a custom-built AI agent that works your Applied Epic activity inbox. It reads each open activity, applies your agency&rsquo;s rules for that activity code, and closes, renames, files, moves, or routes it through the official Epic APIs and SDK.</p>
+          <p>AI-VA is a custom-built AI agent that works your Applied Epic activity inbox. It reads each open activity, applies your agency&rsquo;s rules for that type of activity, and closes, renames, files, moves, or routes it through the official Epic APIs and SDK.</p>
         </details>
         <details>
           <summary>How much of the VA work can it handle?</summary>
