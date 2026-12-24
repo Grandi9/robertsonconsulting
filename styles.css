@@ -1616,3 +1616,40 @@ button.announce { width: 100%; border: 0; cursor: pointer; font-family: inherit;
 @media (max-width: 900px) {
   .engage-grid { grid-template-columns: 1fr; }
 }
+
+/* Lead form: what happens next */
+.form-note { margin: 10px 0 0; text-align: center; font-size: 0.82rem; color: var(--ink-soft); }
+
+/* Home hero: credibility line under the button */
+.hero-proof { margin: 22px 0 0; max-width: 560px; font-size: 0.95rem; color: var(--ink-soft); text-wrap: pretty; }
+
+/* Featured result (AI-VA) above the Recent Work cards */
+.result-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px 48px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.featured-copy p:not(.result-client):not(.result-link) { color: var(--ink-soft); font-size: 0.98rem; margin: 0; max-width: 560px; }
+.featured-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.featured-stat { display: flex; flex-direction: column; gap: 6px; padding-left: 18px; border-left: 2px solid var(--accent); }
+.featured-num { font-family: var(--serif, 'Inter'), serif; font-size: 2.6rem; line-height: 1.05; color: var(--ink); white-space: nowrap; }
+.featured-label { font-size: 0.88rem; color: var(--ink-soft); text-wrap: pretty; }
+.result .result-link:not(.result-client):not(.result-outcome) { margin: 18px 0 0; font-size: inherit; }
+@media (max-width: 760px) {
+  .result-featured { grid-template-columns: 1fr; }
+  .featured-num { font-size: 2.2rem; }
+}
+
+/* Single insurance card in the #industries section */
+.industry-tiles-single { grid-template-columns: 1fr; }
+.industry-tiles-single .service-links { flex-direction: row; flex-wrap: wrap; gap: 8px 24px; }
+
+/* Three ways to work together: keep bullets from wrapping to one word */
+.engage { padding: 24px 22px 22px; }
+.engage li { font-size: 0.88rem; text-wrap: pretty; }
+.engage-duration { margin: -6px 0 14px; font-size: 0.88rem; font-weight: 600; color: var(--accent-ink); }
+
+/* News: events card without heading */
+.events-card .events-cta:first-child { margin-top: 0; }
