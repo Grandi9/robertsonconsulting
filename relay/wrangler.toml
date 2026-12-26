@@ -2,3 +2,9 @@ name = "robertson-lead-relay"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+
+# Visitor analytics (page views, location, engagement). Schema in schema.sql.
+[[d1_databases]]
+binding = "DB"
+database_name = "robertson-analytics"
+database_id = "a697dbe4-1319-47e3-ab05-c84d52a48a37"

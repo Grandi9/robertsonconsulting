@@ -2,6 +2,8 @@
 // company's Microsoft Form, whose responses sync to an Excel file in SharePoint.
 // Browsers can't post to Microsoft Forms directly (no CORS), so this sits between.
 
+import { handleTrack, handleStats } from "./analytics.js";
+
 const FORM_RESPONSES_URL =
   "https://forms.cloud.microsoft/formapi/api/297bfaac-5106-4674-b8d7-31e775a6dfdc" +
   "/groups/04267d49-e743-4d4b-8c9a-1dc1bb05574c" +
@@ -39,44 +41,52 @@ function reply(status, body, origin) {
 const clean = (v, max) => String(v ?? "").trim().slice(0, max);
 
 export default {
-  async fetch(request) {
-    const origin = request.headers.get("Origin") || "";
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
-    if (request.method !== "POST") return reply(405, { ok: false }, origin);
-    if (!ALLOWED_ORIGINS.includes(origin)) return reply(403, { ok: false }, origin);
-
-    let data;
-    try {
-      data = JSON.parse(await request.text());
-    } catch {
-      return reply(400, { ok: false, error: "bad_request" }, origin);
-    }
-
-    // Hidden field real visitors never see; bots fill it in. Pretend success.
-    if (clean(data.website, 200)) return reply(200, { ok: true }, origin);
-
-    const name = clean(data.name, 200);
-    const company = clean(data.company, 200);
-    const email = clean(data.email, 200);
-    let message = clean(data.message, 4000);
-    const page = clean(data.page, 300);
-    if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return reply(400, { ok: false, error: "missing_fields" }, origin);
-    }
-    if (page) message = `${message}${message ? "\n\n" : ""}(Sent from ${page})`;
-
-    const now = new Date().toISOString();
-    const answers = Object.entries({ name, company, email, message })
-      .filter(([, v]) => v)
-      .map(([k, v]) => ({ questionId: QUESTION_IDS[k], answer1: v }));
-
-    const res = await fetch(FORM_RESPONSES_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ startDate: now, submitDate: now, answers: JSON.stringify(answers) }),
-    });
-
-    if (!res.ok) return reply(502, { ok: false, error: "save_failed" }, origin);
-    return reply(200, { ok: true }, origin);
+  async fetch(request, env, ctx) {
+    const { pathname } = new URL(request.url);
+    // Visitor analytics (see analytics.js): /t records, /stats shows the report.
+    if (pathname === "/t") return handleTrack(request, env, ctx, ALLOWED_ORIGINS);
+    if (pathname === "/stats" || pathname === "/stats.csv") return handleStats(request, env);
+    return handleLead(request);
   },
 };
+
+async function handleLead(request) {
+  const origin = request.headers.get("Origin") || "";
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
+  if (request.method !== "POST") return reply(405, { ok: false }, origin);
+  if (!ALLOWED_ORIGINS.includes(origin)) return reply(403, { ok: false }, origin);
+
+  let data;
+  try {
+    data = JSON.parse(await request.text());
+  } catch {
+    return reply(400, { ok: false, error: "bad_request" }, origin);
+  }
+
+  // Hidden field real visitors never see; bots fill it in. Pretend success.
+  if (clean(data.website, 200)) return reply(200, { ok: true }, origin);
+
+  const name = clean(data.name, 200);
+  const company = clean(data.company, 200);
+  const email = clean(data.email, 200);
+  let message = clean(data.message, 4000);
+  const page = clean(data.page, 300);
+  if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return reply(400, { ok: false, error: "missing_fields" }, origin);
+  }
+  if (page) message = `${message}${message ? "\n\n" : ""}(Sent from ${page})`;
+
+  const now = new Date().toISOString();
+  const answers = Object.entries({ name, company, email, message })
+    .filter(([, v]) => v)
+    .map(([k, v]) => ({ questionId: QUESTION_IDS[k], answer1: v }));
+
+  const res = await fetch(FORM_RESPONSES_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ startDate: now, submitDate: now, answers: JSON.stringify(answers) }),
+  });
+
+  if (!res.ok) return reply(502, { ok: false, error: "save_failed" }, origin);
+  return reply(200, { ok: true }, origin);
+}

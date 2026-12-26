@@ -143,6 +143,7 @@ leadForm.addEventListener('submit', async (e) => {
     if (!res.ok || !data.ok) throw new Error('save failed');
     leadFormState.hidden = true;
     leadSuccessState.hidden = false;
+    if (window.rcTrack) window.rcTrack('lead_submit');
   } catch {
     leadError.innerHTML = 'Something went wrong sending your request. Please email <a href="mailto:info@robertsonconsulting.ai?subject=Free%20AI%20Opportunity%20Call">info@robertsonconsulting.ai</a> and we&rsquo;ll get right back to you.';
     leadError.hidden = false;
