@@ -6,7 +6,7 @@
 // raw IPs are never saved: visitor_id is a salted hash that changes every day.
 //
 // /stats shows a password-protected report; /stats.csv downloads the raw views.
-// Secrets (set with `npx wrangler@4 secret put NAME`): STATS_PASSWORD, SALT.
+// Secrets (set with `npx wrangler@4 secret put NAME`): STATS_USER, STATS_PASSWORD, SALT.
 
 const EVENT_NAMES = new Set([
   "lead_open", "lead_submit", "cta_click", "outbound_click", "email_click", "phone_click",
@@ -123,11 +123,20 @@ export async function handleTrack(request, env, ctx, allowedOrigins) {
 async function authorized(request, env) {
   const auth = request.headers.get("Authorization") || "";
   if (!env.STATS_PASSWORD || !auth.startsWith("Basic ")) return false;
-  let pass = "";
-  try { pass = atob(auth.slice(6)).split(":").slice(1).join(":"); } catch { return false; }
+  let user = "", pass = "";
+  try {
+    const [u, ...rest] = new TextDecoder().decode(Uint8Array.from(atob(auth.slice(6)), c => c.charCodeAt(0))).split(":");
+    user = u; pass = rest.join(":");
+  } catch { return false; }
   const enc = new TextEncoder();
-  const [a, b] = await Promise.all([pass, env.STATS_PASSWORD].map(v => crypto.subtle.digest("SHA-256", enc.encode(v))));
-  return crypto.subtle.timingSafeEqual(a, b);
+  const same = async (x, y) => {
+    const [a, b] = await Promise.all([x, y].map(v => crypto.subtle.digest("SHA-256", enc.encode(v))));
+    return crypto.subtle.timingSafeEqual(a, b);
+  };
+  // STATS_USER is optional: when it isn't set, any username is accepted.
+  const userOk = env.STATS_USER ? await same(user, env.STATS_USER) : true;
+  const passOk = await same(pass, env.STATS_PASSWORD);
+  return userOk && passOk;
 }
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
