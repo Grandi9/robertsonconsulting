@@ -239,7 +239,8 @@ export async function handleStats(request, env) {
   footer{color:#8a948f;font-size:12px;padding:0 28px 28px;max-width:1400px;margin:0 auto}
   a{color:#1f7a4d}
   .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
-  #search{flex:1;min-width:260px;padding:8px 10px;border:1px solid #cfd5d2;border-radius:7px;font:inherit}
+  tr.filters th{padding:4px 3px 8px} tr.filters input{width:100%;min-width:70px;box-sizing:border-box;padding:5px 7px;border:1px solid #cfd5d2;border-radius:6px;font:inherit;font-size:12px;font-weight:400}
+  tr.filters input.on{border-color:#1f7a4d;background:#f0f8f3}
   .tools label{color:#5d6862;font-size:13px} button{font:inherit;padding:6px 12px;border:1px solid #cfd5d2;border-radius:7px;background:#fff;cursor:pointer}
   button:disabled{opacity:.4;cursor:default} th.sort{cursor:pointer;user-select:none} th.sort:hover{color:#1f7a4d}
   td.act{color:#1f7a4d;font-weight:500} .pager{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:10px;color:#5d6862}
@@ -269,12 +270,11 @@ export async function handleStats(request, env) {
     ${table("Countries", countries, "Country")}
     <section class="wide" id="all"><h2>All page views <span class="note" id="count"></span></h2>
       <div class="tools">
-        <input id="search" type="search" placeholder="Search anything: city, state, company, page, action, visitor ID…" autocomplete="off">
         <label><input type="checkbox" id="onlyActions"> Only views with clicks/actions</label>
-        <button id="clear" type="button">Clear</button>
+        <button id="clear" type="button">Clear all filters</button>
       </div>
-      <p class="note">Click a column name to sort. Click a visitor ID to see everything that visitor did (IDs reset daily).</p>
-      <table id="views"><thead><tr></tr></thead><tbody></tbody></table>
+      <p class="note">Type in the box under any column to filter it (e.g. "georgia" under State). On Time on page and Scroll you can type &gt;60 or &lt;10. Click a column name to sort. Click a visitor ID to see everything that visitor did that day.</p>
+      <table id="views"><thead><tr></tr><tr class="filters"></tr></thead><tbody></tbody></table>
       <div class="pager"><button id="prev" type="button">‹ Prev</button><span id="pageInfo"></span><button id="next" type="button">Next ›</button></div>
     </section>
   </div>
@@ -292,10 +292,9 @@ Visitors are counted per day (the anonymous visitor ID resets daily). Bots are $
     r.dev = (r.device || '') + ' · ' + (r.browser || '') + (r.is_bot ? ' · bot' : '');
     r.when = fmtTs(r.ts);
     r.vid = (r.visitor_id || '').slice(0, 6);
-    r.text = [r.when, r.vid, r.path, r.title, r.city, r.region, r.country, r.as_org, r.from, r.dev, r.os, r.actions].join(' ').toLowerCase();
   });
   const cols = [
-    ['ts', 'Time', r => r.when], ['vid', 'Visitor', null], ['path', 'Page', r => r.path],
+    ['ts', 'Time', r => r.when], ['vid', 'Visitor', r => r.vid], ['path', 'Page', r => r.path],
     ['actions', 'Actions', r => r.actions || ''], ['city', 'City', r => r.city], ['region', 'State', r => r.region],
     ['country', 'Country', r => r.country], ['as_org', 'Network', r => r.as_org], ['from', 'From', r => r.from],
     ['dev', 'Device', r => r.dev], ['engaged_sec', 'Time on page', r => fmtSec(r.engaged_sec), 'n'],
@@ -306,7 +305,10 @@ Visitors are counted per day (the anonymous visitor ID resets daily). Bots are $
   let sortKey = 'ts', dir = -1, page = 0;
   const PER = 100;
   const head = document.querySelector('#views thead tr');
+  const filterRow = document.querySelector('#views thead tr.filters');
   head.innerHTML = cols.map(([k, label, , cls]) => '<th data-k="' + k + '" class="sort ' + (cls || '') + '">' + label + '<i></i></th>').join('');
+  filterRow.innerHTML = cols.map(([k, , , cls]) => '<th><input type="search" data-k="' + k + '" placeholder="' + (cls ? '>60' : 'Filter') + '" autocomplete="off"></th>').join('');
+  const inputs = [...filterRow.querySelectorAll('input')];
   head.addEventListener('click', e => {
     const th = e.target.closest('th'); if (!th) return;
     const k = th.dataset.k;
@@ -318,10 +320,22 @@ Visitors are counted per day (the anonymous visitor ID resets daily). Bots are $
     if (x == null || x === '') return 1; if (y == null || y === '') return -1;
     return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir;
   };
+  // Text columns: "contains". Number columns: >60, <10, >=, <=, or contains.
+  const matcher = (k, f, raw) => {
+    const v = raw.trim().toLowerCase();
+    if (!v) return null;
+    const m = v.match(/^([<>]=?)(.+)$/);
+    if (m && (k === 'engaged_sec' || k === 'scroll_pct') && !isNaN(Number(m[2]))) {
+      const n = Number(m[2]);
+      return r => r[k] != null && (m[1] === '>' ? r[k] > n : m[1] === '<' ? r[k] < n : m[1] === '>=' ? r[k] >= n : r[k] <= n);
+    }
+    return r => String(f(r) ?? '').toLowerCase().includes(v);
+  };
   function render() {
-    const terms = $('search').value.toLowerCase().split(/\\s+/).filter(Boolean);
+    const tests = inputs.map(inp => { const c = cols.find(c => c[0] === inp.dataset.k); return matcher(c[0], c[2], inp.value); }).filter(Boolean);
+    inputs.forEach(inp => inp.classList.toggle('on', !!inp.value.trim()));
     const only = $('onlyActions').checked;
-    const list = rows.filter(r => (!only || r.actions) && terms.every(t => r.text.includes(t))).sort(cmp);
+    const list = rows.filter(r => (!only || r.actions) && tests.every(t => t(r))).sort(cmp);
     const pages = Math.max(1, Math.ceil(list.length / PER));
     page = Math.min(page, pages - 1);
     $('count').textContent = list.length === rows.length ? '(' + rows.length + ')' : '(' + list.length + ' of ' + rows.length + ')';
@@ -334,14 +348,15 @@ Visitors are counted per day (the anonymous visitor ID resets daily). Bots are $
     $('pageInfo').textContent = 'Page ' + (page + 1) + ' of ' + pages;
     $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
   }
-  $('search').addEventListener('input', () => { page = 0; render(); });
+  filterRow.addEventListener('input', () => { page = 0; render(); });
   $('onlyActions').addEventListener('change', () => { page = 0; render(); });
-  $('clear').addEventListener('click', () => { $('search').value = ''; $('onlyActions').checked = false; page = 0; render(); });
+  $('clear').addEventListener('click', () => { inputs.forEach(i => i.value = ''); $('onlyActions').checked = false; page = 0; render(); });
   $('prev').addEventListener('click', () => { page--; render(); });
   $('next').addEventListener('click', () => { page++; render(); });
   document.querySelector('#views tbody').addEventListener('click', e => {
     const a = e.target.closest('.vid'); if (!a) return;
-    $('search').value = a.dataset.v; sortKey = 'ts'; dir = 1; page = 0; render();
+    inputs.forEach(i => i.value = i.dataset.k === 'vid' ? a.dataset.v : '');
+    sortKey = 'ts'; dir = 1; page = 0; render();
   });
   render();
 })();
