@@ -50,6 +50,9 @@ async function visitorId(env, ip, ua, day) {
   return [...new Uint8Array(hash)].slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+// "/index.html" and "/" are the same page.
+const normPath = p => { const v = s(p); return v && v.replace(/(^|\/)index\.html$/, "$1"); };
+
 function hostOf(url) {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return null; }
 }
@@ -91,7 +94,7 @@ export async function handleTrack(request, env, ctx, allowedOrigins) {
           as_org, asn, colo, browser, os, device, user_agent, language, screen, viewport, is_bot)
          VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
       ).bind(
-        viewId, ts, day, vid, s(d.path), s(d.title), referrer,
+        viewId, ts, day, vid, normPath(d.path), s(d.title), referrer,
         refHost === "robertsonconsulting.ai" ? null : refHost,
         s(d.utm_source, 100), s(d.utm_medium, 100), s(d.utm_campaign, 150), s(d.utm_term, 150), s(d.utm_content, 150),
         s(cf.country, 10), s(cf.region, 100), s(cf.regionCode, 10), s(cf.city, 100), s(cf.postalCode, 20),
@@ -111,7 +114,7 @@ export async function handleTrack(request, env, ctx, allowedOrigins) {
     } else if (d.type === "event" && EVENT_NAMES.has(d.name)) {
       await env.DB.prepare(
         `INSERT INTO events (ts, day, view_id, visitor_id, name, label, path) VALUES (?,?,?,?,?,?,?)`
-      ).bind(ts, day, viewId, vid, d.name, s(d.label, 200), s(d.path)).run();
+      ).bind(ts, day, viewId, vid, d.name, s(d.label, 200), normPath(d.path)).run();
     }
   })();
   ctx.waitUntil(work.catch(err => console.error("track failed", err)));
@@ -192,9 +195,11 @@ export async function handleStats(request, env) {
       top(`device`), top(`browser || ' on ' || os`), top(`COALESCE(country, '(unknown)')`),
       q(`SELECT name || COALESCE(': ' || label, '') AS k, COUNT(*) AS views, COUNT(DISTINCT visitor_id) AS visitors
          FROM events WHERE day >= ?1 GROUP BY k ORDER BY views DESC LIMIT 25`),
-      q(`SELECT ts, visitor_id, path, city, region_code, region, country, as_org, ref_host, utm_source,
-                device, browser, engaged_sec, scroll_pct, is_bot
-         FROM views WHERE ${where} ORDER BY ts DESC LIMIT 200`),
+      q(`SELECT ts, visitor_id, path, title, city, region, country, as_org, ref_host, utm_source, utm_campaign,
+                device, browser, os, engaged_sec, scroll_pct, is_bot,
+                (SELECT GROUP_CONCAT(e.name || COALESCE(': ' || e.label, ''), ' | ')
+                   FROM events e WHERE e.view_id = views.id) AS actions
+         FROM views WHERE ${where} ORDER BY ts DESC LIMIT 10000`),
     ])).map(r => r.results);
 
   const t = totals[0] || {};
@@ -233,6 +238,11 @@ export async function handleStats(request, env) {
   .chart div{flex:1;background:#1f7a4d;border-radius:3px 3px 0 0;min-height:1px}
   footer{color:#8a948f;font-size:12px;padding:0 28px 28px;max-width:1400px;margin:0 auto}
   a{color:#1f7a4d}
+  .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:8px}
+  #search{flex:1;min-width:260px;padding:8px 10px;border:1px solid #cfd5d2;border-radius:7px;font:inherit}
+  .tools label{color:#5d6862;font-size:13px} button{font:inherit;padding:6px 12px;border:1px solid #cfd5d2;border-radius:7px;background:#fff;cursor:pointer}
+  button:disabled{opacity:.4;cursor:default} th.sort{cursor:pointer;user-select:none} th.sort:hover{color:#1f7a4d}
+  td.act{color:#1f7a4d;font-weight:500} .pager{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:10px;color:#5d6862}
 </style></head><body>
 <header><h1>robertsonconsulting.ai · visitors</h1>
   <div class="ranges">${ranges} <a href="/stats.csv?days=${days}${includeBots ? "&bots=1" : ""}">Download CSV</a></div></header>
@@ -257,21 +267,85 @@ export async function handleStats(request, env) {
     ${table("Devices", devices, "Device")}
     ${table("Browsers", browsers, "Browser")}
     ${table("Countries", countries, "Country")}
-    <section class="wide"><h2>Latest 200 page views</h2><table><thead><tr>
-      <th>Time</th><th>Visitor</th><th>Page</th><th>City</th><th>State</th><th>Country</th><th>Network</th><th>From</th><th>Device</th><th class="n">Time on page</th><th class="n">Scroll</th></tr></thead><tbody>
-      ${recent.map(r => `<tr><td class="ts" data-ts="${esc(r.ts)}">${esc(r.ts.slice(0, 16).replace("T", " "))} UTC</td>
-        <td><code>${esc((r.visitor_id || "").slice(0, 6))}</code></td><td>${esc(r.path)}</td><td>${esc(r.city)}</td>
-        <td>${esc(r.region)}</td><td>${esc(r.country)}</td><td>${esc(r.as_org)}</td>
-        <td>${esc(r.utm_source ? `${r.utm_source} (utm)` : r.ref_host || "direct")}</td>
-        <td>${esc(r.device)} · ${esc(r.browser)}${r.is_bot ? " · bot" : ""}</td>
-        <td class="n">${fmtSec(r.engaged_sec)}</td><td class="n">${r.scroll_pct == null ? "–" : r.scroll_pct + "%"}</td></tr>`).join("")
-        || '<tr><td colspan="11" class="empty">No data yet</td></tr>'}
-    </tbody></table></section>
+    <section class="wide" id="all"><h2>All page views <span class="note" id="count"></span></h2>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search anything: city, state, company, page, action, visitor ID…" autocomplete="off">
+        <label><input type="checkbox" id="onlyActions"> Only views with clicks/actions</label>
+        <button id="clear" type="button">Clear</button>
+      </div>
+      <p class="note">Click a column name to sort. Click a visitor ID to see everything that visitor did (IDs reset daily).</p>
+      <table id="views"><thead><tr></tr></thead><tbody></tbody></table>
+      <div class="pager"><button id="prev" type="button">‹ Prev</button><span id="pageInfo"></span><button id="next" type="button">Next ›</button></div>
+    </section>
   </div>
 </main>
 <footer>Location is looked up from the visitor's IP address: state is usually right, city is approximate, and VPN or corporate traffic shows the network's location.
 Visitors are counted per day (the anonymous visitor ID resets daily). Bots are ${includeBots ? `included · <a href="?days=${days}">hide bots</a>` : `hidden · <a href="?days=${days}&bots=1">show bots</a>`}.</footer>
-<script>document.querySelectorAll('.ts').forEach(td=>{const d=new Date(td.dataset.ts);td.textContent=d.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});});</script>
+<script id="data" type="application/json">${JSON.stringify(recent).replace(/</g, "\\u003c")}</script>
+<script>
+(() => {
+  const rows = JSON.parse(document.getElementById('data').textContent);
+  const fmtSec = s => s == null ? '–' : s >= 60 ? Math.floor(s / 60) + 'm ' + (s % 60) + 's' : s + 's';
+  const fmtTs = ts => new Date(ts).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  rows.forEach(r => {
+    r.from = r.utm_source ? r.utm_source + ' (utm' + (r.utm_campaign ? ': ' + r.utm_campaign : '') + ')' : (r.ref_host || 'direct');
+    r.dev = (r.device || '') + ' · ' + (r.browser || '') + (r.is_bot ? ' · bot' : '');
+    r.when = fmtTs(r.ts);
+    r.vid = (r.visitor_id || '').slice(0, 6);
+    r.text = [r.when, r.vid, r.path, r.title, r.city, r.region, r.country, r.as_org, r.from, r.dev, r.os, r.actions].join(' ').toLowerCase();
+  });
+  const cols = [
+    ['ts', 'Time', r => r.when], ['vid', 'Visitor', null], ['path', 'Page', r => r.path],
+    ['actions', 'Actions', r => r.actions || ''], ['city', 'City', r => r.city], ['region', 'State', r => r.region],
+    ['country', 'Country', r => r.country], ['as_org', 'Network', r => r.as_org], ['from', 'From', r => r.from],
+    ['dev', 'Device', r => r.dev], ['engaged_sec', 'Time on page', r => fmtSec(r.engaged_sec), 'n'],
+    ['scroll_pct', 'Scroll', r => r.scroll_pct == null ? '–' : r.scroll_pct + '%', 'n'],
+  ];
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let sortKey = 'ts', dir = -1, page = 0;
+  const PER = 100;
+  const head = document.querySelector('#views thead tr');
+  head.innerHTML = cols.map(([k, label, , cls]) => '<th data-k="' + k + '" class="sort ' + (cls || '') + '">' + label + '<i></i></th>').join('');
+  head.addEventListener('click', e => {
+    const th = e.target.closest('th'); if (!th) return;
+    const k = th.dataset.k;
+    dir = sortKey === k ? -dir : (k === 'ts' || k === 'engaged_sec' || k === 'scroll_pct' ? -1 : 1);
+    sortKey = k; page = 0; render();
+  });
+  const cmp = (a, b) => {
+    const x = a[sortKey], y = b[sortKey];
+    if (x == null || x === '') return 1; if (y == null || y === '') return -1;
+    return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir;
+  };
+  function render() {
+    const terms = $('search').value.toLowerCase().split(/\\s+/).filter(Boolean);
+    const only = $('onlyActions').checked;
+    const list = rows.filter(r => (!only || r.actions) && terms.every(t => r.text.includes(t))).sort(cmp);
+    const pages = Math.max(1, Math.ceil(list.length / PER));
+    page = Math.min(page, pages - 1);
+    $('count').textContent = list.length === rows.length ? '(' + rows.length + ')' : '(' + list.length + ' of ' + rows.length + ')';
+    head.querySelectorAll('th').forEach(th => th.querySelector('i').textContent = th.dataset.k === sortKey ? (dir < 0 ? ' ▼' : ' ▲') : '');
+    document.querySelector('#views tbody').innerHTML = list.slice(page * PER, page * PER + PER).map(r =>
+      '<tr>' + cols.map(([k, , f, cls]) => k === 'vid'
+        ? '<td><a href="#all" class="vid" data-v="' + esc(r.vid) + '"><code>' + esc(r.vid) + '</code></a></td>'
+        : '<td class="' + (cls || '') + (k === 'actions' ? ' act' : '') + '">' + esc(f(r)) + '</td>').join('') + '</tr>'
+    ).join('') || '<tr><td colspan="' + cols.length + '" class="empty">No matching views</td></tr>';
+    $('pageInfo').textContent = 'Page ' + (page + 1) + ' of ' + pages;
+    $('prev').disabled = page === 0; $('next').disabled = page >= pages - 1;
+  }
+  $('search').addEventListener('input', () => { page = 0; render(); });
+  $('onlyActions').addEventListener('change', () => { page = 0; render(); });
+  $('clear').addEventListener('click', () => { $('search').value = ''; $('onlyActions').checked = false; page = 0; render(); });
+  $('prev').addEventListener('click', () => { page--; render(); });
+  $('next').addEventListener('click', () => { page++; render(); });
+  document.querySelector('#views tbody').addEventListener('click', e => {
+    const a = e.target.closest('.vid'); if (!a) return;
+    $('search').value = a.dataset.v; sortKey = 'ts'; dir = 1; page = 0; render();
+  });
+  render();
+})();
+</script>
 </body></html>`;
   return new Response(html, { headers: { ...noStore, "Content-Type": "text/html; charset=utf-8" } });
 }
