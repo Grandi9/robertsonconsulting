@@ -44,7 +44,7 @@ function parseUA(ua) {
   return { browser, os, device };
 }
 
-async function visitorId(env, ip, ua, day) {
+export async function visitorId(env, ip, ua, day) {
   const data = new TextEncoder().encode(`${env.SALT || "unset"}|${day}|${ip}|${ua}`);
   const hash = await crypto.subtle.digest("SHA-256", data);
   return [...new Uint8Array(hash)].slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join("");

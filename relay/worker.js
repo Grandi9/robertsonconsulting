@@ -2,7 +2,7 @@
 // company's Microsoft Form, whose responses sync to an Excel file in SharePoint.
 // Browsers can't post to Microsoft Forms directly (no CORS), so this sits between.
 
-import { handleTrack, handleStats } from "./analytics.js";
+import { handleTrack, handleStats, visitorId } from "./analytics.js";
 
 const FORM_RESPONSES_URL =
   "https://forms.cloud.microsoft/formapi/api/297bfaac-5106-4674-b8d7-31e775a6dfdc" +
@@ -46,11 +46,11 @@ export default {
     // Visitor analytics (see analytics.js): /t records, /stats shows the report.
     if (pathname === "/t") return handleTrack(request, env, ctx, ALLOWED_ORIGINS);
     if (pathname === "/stats" || pathname === "/stats.csv") return handleStats(request, env);
-    return handleLead(request);
+    return handleLead(request, env);
   },
 };
 
-async function handleLead(request) {
+async function handleLead(request, env) {
   const origin = request.headers.get("Origin") || "";
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
   if (request.method !== "POST") return reply(405, { ok: false }, origin);
@@ -74,9 +74,13 @@ async function handleLead(request) {
   if (!name || !company || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return reply(400, { ok: false, error: "missing_fields" }, origin);
   }
-  if (page) message = `${message}${message ? "\n\n" : ""}(Sent from ${page})`;
-
+  // Same anonymous ID the stats page shows, so a lead can be matched to their visit.
   const now = new Date().toISOString();
+  const vid = (await visitorId(env, request.headers.get("CF-Connecting-IP") || "",
+                               request.headers.get("User-Agent") || "", now.slice(0, 10))).slice(0, 6);
+  const meta = [page && `Sent from ${page}`, `visitor ${vid}`].filter(Boolean).join(" · ");
+  message = `${message}${message ? "\n\n" : ""}(${meta})`;
+
   const answers = Object.entries({ name, company, email, message })
     .filter(([, v]) => v)
     .map(([k, v]) => ({ questionId: QUESTION_IDS[k], answer1: v }));
